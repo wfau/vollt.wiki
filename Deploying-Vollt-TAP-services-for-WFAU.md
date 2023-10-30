@@ -42,7 +42,7 @@ Note: The instructions show how to create an instance of the TAP service for the
 
 # Run the TAP service
 
-   docker-compose up -d
+    docker-compose up -d
 
 
 # Monitor TAP Service
