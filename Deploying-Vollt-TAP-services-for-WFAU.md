@@ -71,3 +71,19 @@ Currently we have 4 TAP services running on the wfau-vo VM. These are running as
 We are also monitoring them via a cron job that sends a query to each service once per hour. This is running via the library: https://github.com/stvoutsin/tapvalidator on the VM "Ulov" on the Astrotrop machines
 
 
+# Deploying on Somerville (Openstack)
+
+Steps required for TAP service:
+
+* Create VM on Openstack, with port 80 open.
+* Deploy TAP services as above
+* Setup NGINX proxy to redirect from port 80 to internal port for each of the TAP Services
+
+Steps required for Database:
+* Create TAP user, with read/write access (at least write access to the TAP_SCHEMA databases)
+* Create a TAP_SCHEMA database for each TAP service (i.e. TAP_SCHEMA_OSA, ..)
+* TAP user needs to have access to all the databases listed in the TAP service configuration:
+  * https://github.com/wfau/metadata/blob/master/firethorn/config/osa-tap.json
+  * https://github.com/wfau/metadata/blob/master/firethorn/config/wsa-tap.json
+  * https://github.com/wfau/metadata/blob/master/firethorn/config/ssa-tap.json
+  * https://github.com/wfau/metadata/blob/master/firethorn/config/vsa-tap.json
