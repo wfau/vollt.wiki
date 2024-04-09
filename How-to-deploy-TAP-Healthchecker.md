@@ -23,7 +23,7 @@ The library can also be used via Docker: <br>
 First create an .env file with the required params:
 
         TAP_SERVICE=http://your_tap_service_url
-        MODE=your_mode_value
+        MODE=your_mode_value # Can be one of (COMPARISON,VALIDATION,TABLE_VALIDATION_ONLY)
         SLACK_WEBHOOK=https://your_slack_webhook_url
 
 Using docker-compose, run the stack:
